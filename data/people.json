@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p1",
+    "name": "Dr. Chidi Okonkwo",
+    "title": "Head of Department",
+    "department": "Computer Science",
+    "roomId": "CS-101",
+    "officeHours": "Mon/Wed 10am - 12pm"
+  },
+  {
+    "id": "p2",
+    "name": "Prof. Nneka Eze",
+    "title": "Professor",
+    "department": "Computer Science",
+    "roomId": "CS-102",
+    "officeHours": "Tue/Thu 2pm - 4pm"
+  },
+  {
+    "id": "p3",
+    "name": "Mr. Emeka Uzo",
+    "title": "Lecturer",
+    "department": "Computer Science",
+    "roomId": "CS-103",
+    "officeHours": "Friday 9am - 11am"
+  },
+  {
+    "id": "p4",
+    "name": "Dr. Amina Bello",
+    "title": "Dean",
+    "department": "Administration",
+    "roomId": "AD-001"
+  },
+  {
+    "id": "p5",
+    "name": "Mrs. Funke Adeyemi",
+    "title": "Registrar",
+    "department": "Administration",
+    "roomId": "AD-002"
+  },
+  {
+    "id": "p6",
+    "name": "Dr. Samuel Ojo",
+    "title": "Senior Lecturer",
+    "department": "Law",
+    "roomId": "LW-201"
+  },
+  {
+    "id": "p7",
+    "name": "Prof. Tunde Bakare",
+    "title": "Professor",
+    "department": "Law",
+    "roomId": "LW-202"
+  },
+  {
+    "id": "p8",
+    "name": "Ms. Zainab Musa",
+    "title": "Lecturer",
+    "department": "Arts",
+    "roomId": "AR-101"
+  },
+  {
+    "id": "p9",
+    "name": "Dr. Ikechukwu Nnamdi",
+    "title": "Lecturer",
+    "department": "Arts",
+    "roomId": "AR-102"
+  },
+  {
+    "id": "p10",
+    "name": "Mrs. Bisi Johnson",
+    "title": "Chief Librarian",
+    "department": "Library",
+    "roomId": "LIB-001"
+  },
+  {
+    "id": "p11",
+    "name": "Mr. David Peters",
+    "title": "Lab Instructor",
+    "department": "Science",
+    "roomId": "SL-001"
+  },
+  {
+    "id": "p12",
+    "name": "Dr. Grace Okafor",
+    "title": "Head of Labs",
+    "department": "Science",
+    "roomId": "SL-002"
+  },
+  {
+    "id": "p13",
+    "name": "Mr. Joseph Ayodele",
+    "title": "Security Chief",
+    "department": "Security",
+    "roomId": "GT-001"
+  },
+  {
+    "id": "p14",
+    "name": "Mrs. Amaka Chukwu",
+    "title": "Catering Manager",
+    "department": "Services",
+    "roomId": "CF-001"
+  },
+  {
+    "id": "p15",
+    "name": "Rev. Fr. John Obi",
+    "title": "Chaplain",
+    "department": "Chaplaincy",
+    "roomId": "CH-001"
+  }
+]
