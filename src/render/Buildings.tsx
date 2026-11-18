@@ -24,7 +24,7 @@ export function Buildings({ buildings, selectedId }: BuildingsProps) {
 
       b.footprint.forEach((point, i) => {
         const x = point[0];
-        const y = -point[1]; // Negate because CF Y is North, Three 2D Y is Up
+        const y = point[1]; // CF Y (North) maps to -Three.Z after rotation around X by -pi/2
         if (i === 0) shape.moveTo(x, y);
         else shape.lineTo(x, y);
 
@@ -43,11 +43,12 @@ export function Buildings({ buildings, selectedId }: BuildingsProps) {
       
       const centerX = (minX + maxX) / 2;
       const centerY = (minY + maxY) / 2;
-      const threePos = campusToThree(centerX, centerY, b.height + 2);
+      const threePos = campusToThree(centerX, centerY, b.height + 1.5);
       
       return {
         id: b.id,
         name: b.name,
+        floors: b.floors ?? 1,
         geometry,
         color: b.color || '#AAAAAA',
         centerX,
@@ -122,6 +123,11 @@ export function Buildings({ buildings, selectedId }: BuildingsProps) {
               }}
             >
               {bm.name}
+              {bm.floors > 1 && (
+                <span style={{ opacity: 0.7, fontSize: '10px', marginLeft: '5px' }}>
+                  {bm.floors}F
+                </span>
+              )}
             </Html>
           </group>
         );

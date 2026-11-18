@@ -1,152 +1,108 @@
 {
-  "origin": { "lat": 6.471, "lng": 7.550 },
+  "origin": { "lat": 6.468744, "lng": 7.525807 },
   "buildings": [
     {
-      "id": "cs-faculty",
-      "name": "CS Faculty",
-      "footprint": [[-50, 20], [-10, 20], [-10, -20], [-50, -20]],
-      "height": 12,
-      "color": "#D82800"
+      "id": "fc-library",
+      "name": "Faculty Library",
+      "footprint": [[-25.92,-17.74],[-8.75,-2.81],[-14.34,3.99],[-31.74,-11.28]],
+      "floors": 2,
+      "height": 6.04,
+      "color": "#2563EB"
     },
     {
-      "id": "admin-block",
-      "name": "Admin Block",
-      "footprint": [[20, 80], [80, 80], [80, 50], [20, 50]],
-      "height": 16,
-      "color": "#004058"
+      "id": "fc-hod-final-year",
+      "name": "HOD & Final Year Block",
+      "footprint": [[7.46,1.21],[13.6,5.39],[23.42,-8.17],[29.77,-2.45],[15.54,17.88],[2.41,8.04]],
+      "floors": 2,
+      "height": 6.3,
+      "color": "#DC2626"
     },
     {
-      "id": "chapel",
-      "name": "Chapel",
-      "footprint": [[100, 20], [120, 20], [120, -10], [100, -10]],
-      "height": 20,
-      "color": "#F8B800"
+      "id": "fc-classes-100-300",
+      "name": "100–300 Level Block",
+      "footprint": [[0.96,-27.53],[22.94,-9.02],[12.4,4.22],[-10.36,-15.27]],
+      "floors": 2,
+      "height": 6.3,
+      "color": "#D97706"
     },
     {
-      "id": "library",
-      "name": "Library",
-      "footprint": [[-80, -60], [-40, -60], [-40, -40], [-60, -40], [-60, -20], [-80, -20]],
-      "height": 14,
-      "color": "#00A800"
+      "id": "fc-restaurant",
+      "name": "Callis Facit Restaurant",
+      "footprint": [[-11.92,7.93],[-9.62,5.11],[-4.74,9.24],[-7,12.42]],
+      "floors": 1,
+      "height": 3.15,
+      "color": "#16A34A"
     },
     {
-      "id": "science-lab",
-      "name": "Science Lab",
-      "footprint": [[0, -60], [40, -60], [40, -20], [0, -20]],
-      "height": 10,
-      "color": "#00E8D8"
+      "id": "fc-tuck-shop",
+      "name": "Tuck Shop",
+      "footprint": [[-6.54,12.94],[-4.14,9.51],[1.36,13.56],[-1.58,17.53]],
+      "floors": 1,
+      "height": 3.15,
+      "color": "#EA580C"
     },
     {
-      "id": "cafeteria",
-      "name": "Cafeteria",
-      "footprint": [[60, -80], [100, -80], [100, -50], [60, -50]],
-      "height": 8,
-      "color": "#F878F8"
+      "id": "fc-secretary",
+      "name": "Faculty Secretary Office",
+      "footprint": [[-1.1,17.93],[1.54,14.19],[6.03,17.56],[2.83,21.7]],
+      "floors": 1,
+      "height": 3.15,
+      "color": "#6366F1"
     },
     {
-      "id": "auditorium",
-      "name": "Auditorium",
-      "footprint": [[-20, 100], [40, 100], [40, 140], [-20, 140]],
-      "height": 18,
-      "color": "#D800CC"
-    },
-    {
-      "id": "law-faculty",
-      "name": "Law Faculty",
-      "footprint": [[-120, 30], [-80, 30], [-80, 0], [-120, 0]],
-      "height": 15,
-      "color": "#F87800"
-    },
-    {
-      "id": "arts-block",
-      "name": "Arts Block",
-      "footprint": [[-100, 70], [-60, 70], [-60, 50], [-100, 50]],
-      "height": 12,
-      "color": "#E4E4E4"
-    },
-    {
-      "id": "gate-house",
-      "name": "Gate House",
-      "footprint": [[-10, -120], [10, -120], [10, -100], [-10, -100]],
-      "height": 6,
-      "color": "#F83800"
+      "id": "fc-ict",
+      "name": "Faculty ICT Office",
+      "footprint": [[3.32,22.01],[6.31,18.11],[11.16,22.26],[7.27,25.7]],
+      "floors": 1,
+      "height": 3.15,
+      "color": "#0284C7"
     }
   ],
   "roads": [],
   "paths": [
     {
-      "id": "main-ns",
-      "points": [[-30, -110], [-30, 100]],
-      "width": 4
-    },
-    {
-      "id": "main-ew",
-      "points": [[-90, -10], [90, -10]],
-      "width": 4
-    },
-    {
-      "id": "to-cs",
-      "points": [[-30, 0], [-30, 20]],
+      "id": "fc-perimeter-road",
+      "points": [
+        [-25.96,-20.44],
+        [-1.40,-31.41],
+        [29.92,-2.73],
+        [19.75,12.62],
+        [14.71,19.68],
+        [7.22,25.88],
+        [-12.35,7.67],
+        [-31.91,-11.14],
+        [-25.96,-20.44]
+      ],
       "width": 2
     },
     {
-      "id": "to-admin",
-      "points": [[-30, -10], [50, -10], [50, 50]],
-      "width": 2
-    },
-    {
-      "id": "to-library",
-      "points": [[-30, -50], [-60, -50], [-60, -20]],
-      "width": 2
-    },
-    {
-      "id": "to-cafeteria",
-      "points": [[-30, -65], [80, -65], [80, -50]],
+      "id": "fc-main-spine",
+      "points": [[-15,-17],[5,-10],[15,5]],
       "width": 3
     },
     {
-      "id": "to-chapel",
-      "points": [[90, -10], [110, -10]],
+      "id": "fc-west-walk",
+      "points": [[-15,-17],[-20,-7],[-16,2]],
       "width": 2
     },
     {
-      "id": "to-sci",
-      "points": [[50, -10], [20, -10], [20, -20]],
+      "id": "fc-bungalow-walk",
+      "points": [[0,6],[-8,8],[-2,12],[3,17],[7,21]],
       "width": 2
-    },
-    {
-      "id": "to-auditorium",
-      "points": [[-30, 100], [10, 100]],
-      "width": 2.5
-    },
-    {
-      "id": "to-law",
-      "points": [[-90, -10], [-100, 0]],
-      "width": 2
-    },
-    {
-      "id": "to-arts",
-      "points": [[-90, -10], [-80, 50]],
-      "width": 2
-    },
-    {
-      "id": "to-gate",
-      "points": [[0, -110], [0, -100]],
-      "width": 3
     }
   ],
   "props": [],
   "pois": [
     {
-      "id": "main-gate",
-      "name": "Main Gate",
-      "position": [0, -110],
+      "id": "fc-main-entrance",
+      "name": "Faculty of Computing Entrance",
+      "position": [-2,-31],
       "kind": "gate"
     },
     {
-      "id": "fountain",
-      "name": "Central Fountain",
-      "position": [0, 0],
+      "id": "fc-courtyard",
+      "name": "Faculty Courtyard",
+      "position": [0,0],
       "kind": "landmark"
     }
   ]

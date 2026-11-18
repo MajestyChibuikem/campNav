@@ -12,8 +12,10 @@ export function Cameras({ flyToPosition }: CamerasProps) {
   const controlsRef = useRef<any>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera>(null);
   const setFlyToPosition = useAppStore((state) => state.setFlyToPosition);
+  const isFollowCamera = useAppStore((state) => state.isFollowCamera);
+  const setIsFollowCamera = useAppStore((state) => state.setIsFollowCamera);
 
-  // Listen for user interaction to cancel smooth fly-to animation
+  // Listen for user interaction to cancel smooth fly-to animation or follow mode
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -22,13 +24,16 @@ export function Cameras({ flyToPosition }: CamerasProps) {
       if (useAppStore.getState().flyToPosition) {
         setFlyToPosition(null);
       }
+      if (useAppStore.getState().isFollowCamera) {
+        setIsFollowCamera(false);
+      }
     };
 
     controls.addEventListener('start', handleControlStart);
     return () => {
       controls.removeEventListener('start', handleControlStart);
     };
-  }, [setFlyToPosition]);
+  }, [setFlyToPosition, setIsFollowCamera]);
 
   useFrame((state, delta) => {
     if (flyToPosition && controlsRef.current) {
@@ -58,19 +63,21 @@ export function Cameras({ flyToPosition }: CamerasProps) {
       <PerspectiveCamera 
         makeDefault 
         ref={cameraRef} 
-        position={[0, 150, 200]} 
-        fov={45} 
-        near={1} 
-        far={1000} 
+        position={[0, 90, 110]} 
+        fov={42} 
+        near={0.5} 
+        far={500} 
       />
       <OrbitControls 
         ref={controlsRef} 
+        target={[0, 0, 0]}
+        enabled={!isFollowCamera}
         enablePan={true} 
         enableZoom={true} 
         enableRotate={true}
-        maxPolarAngle={Math.PI / 2 - 0.05} // don't go below ground
-        minDistance={15}
-        maxDistance={500}
+        maxPolarAngle={Math.PI / 2 - 0.05}
+        minDistance={8}
+        maxDistance={300}
       />
     </>
   );

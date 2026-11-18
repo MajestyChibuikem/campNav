@@ -6,6 +6,7 @@ import { RouteLine } from './RouteLine';
 import { Cameras } from './Cameras';
 import { theme } from './theme';
 import { GpsMarker } from './GpsMarker';
+import { RouteNavigator } from './RouteNavigator';
 import type { Campus } from '../types/data';
 
 interface WorldProps {
@@ -41,6 +42,7 @@ export function World({ campusData, selectedBuildingId, flyToPosition, activeRou
       {activeRoute && activeRoute.length > 0 && <RouteLine route={activeRoute} />}
       <Buildings buildings={campusData.buildings} selectedId={selectedBuildingId} />
       <GpsMarker />
+      <RouteNavigator />
       
       <Cameras flyToPosition={flyToPosition} />
     </>

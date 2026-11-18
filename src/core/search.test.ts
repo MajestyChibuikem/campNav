@@ -8,21 +8,21 @@ describe('Search', () => {
   });
 
   it('finds a building by name', () => {
-    const results = searchPlaces('CS Faculty');
+    const results = searchPlaces('Faculty Library');
     expect(results.length).toBeGreaterThan(0);
-    expect(results[0].id).toBe('cs-faculty');
+    expect(results[0].id).toBe('fc-library');
   });
 
   it('finds a person by name and includes buildingId', () => {
     const results = searchPlaces('Chidi Okonkwo');
     expect(results.length).toBeGreaterThan(0);
     expect(results[0].id).toBe('p1');
-    expect(results[0].buildingId).toBe('cs-faculty');
+    expect(results[0].buildingId).toBe('fc-hod-final-year');
   });
 
   it('fuzzy matches with typos', () => {
     const results = searchPlaces('lybrary'); // typo for Library
     expect(results.length).toBeGreaterThan(0);
-    expect(results[0].id).toBe('library');
+    expect(results[0].id).toBe('fc-library');
   });
 });

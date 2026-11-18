@@ -10,12 +10,13 @@ export interface Campus {
 }
 
 export interface OutdoorBuilding {
-  id: string;               // "cs-faculty"
+  id: string;               // "fc-library"
   name: string;
   footprint: Vec2[];        // polygon in campus frame
-  height: number;           // meters
+  floors?: number;          // number of storeys (1 = ground only)
+  height: number;           // total height in meters (all floors combined)
   color?: string;
-  detailFile?: string;      // "buildings/cs-faculty.json" if interior exists
+  detailFile?: string;      // "buildings/fc-library.json" if interior exists
 }
 
 export interface Polyline {

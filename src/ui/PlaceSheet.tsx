@@ -3,7 +3,7 @@ import campusDataRaw from '../../data/campus.json';
 import peopleDataRaw from '../../data/people.json';
 import graphDataRaw from '../../data/graph.json';
 import type { Campus, Person, GraphData } from '../types/data';
-import { latLngToCampus, campusToThree } from '../core/geo';
+import { latLngToCampus } from '../core/geo';
 import { findClosestNode, computeRoute } from '../core/routing';
 import { getBuildingIdFromRoom } from '../core/buildingUtils';
 
@@ -56,13 +56,15 @@ export function PlaceSheet() {
   };
 
   const handleNavigate = () => {
-    if (!userLocation) {
-      alert("Please enable your location first using the 📍 button in the search bar.");
-      return;
-    }
+    let startNode = null;
 
-    const campusPos = latLngToCampus(userLocation.lat, userLocation.lng, campusData.origin);
-    const startNode = findClosestNode(graphData, campusPos);
+    if (userLocation) {
+      const campusPos = latLngToCampus(userLocation.lat, userLocation.lng, campusData.origin);
+      startNode = findClosestNode(graphData, campusPos);
+    } else {
+      // Default to Faculty Entrance Gate
+      startNode = graphData.nodes.find((n) => n.id === 'n_entrance') || graphData.nodes[0];
+    }
     
     let goalNodeId: string | null = null;
     if (targetBuilding) {
@@ -74,9 +76,9 @@ export function PlaceSheet() {
       const route = computeRoute(graphData, startNode.id, goalNodeId);
       if (route && route.length > 0) {
         setActiveRoute(route);
-        // Center map around user location start
-        const threePos = campusToThree(campusPos[0], campusPos[1], 0);
-        setFlyToPosition(threePos);
+        // Close place sheet so directions panel shows cleanly
+        setSelectedBuildingId(null);
+        setSelectedPersonId(null);
       } else {
         alert("Could not find a valid walking route to this building.");
       }

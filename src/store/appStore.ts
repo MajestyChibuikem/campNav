@@ -23,6 +23,25 @@ interface AppState {
   // Routing
   activeRoute: import('../types/data').NavNode[] | null;
   setActiveRoute: (route: import('../types/data').NavNode[] | null) => void;
+
+  // Student Navigator Character
+  navWalkState: 'idle' | 'walking' | 'paused' | 'arrived';
+  setNavWalkState: (state: 'idle' | 'walking' | 'paused' | 'arrived') => void;
+
+  navSpeed: number; // 1 = normal (~2 m/s), 2 = fast, 4 = preview
+  setNavSpeed: (speed: number) => void;
+
+  navProgress: number; // 0 to 1
+  setNavProgress: (p: number) => void;
+
+  isFollowCamera: boolean;
+  setIsFollowCamera: (follow: boolean) => void;
+
+  characterPosition: [number, number, number] | null;
+  setCharacterPosition: (pos: [number, number, number] | null) => void;
+
+  characterHeading: number; // radians around Y
+  setCharacterHeading: (heading: number) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -45,5 +64,28 @@ export const useAppStore = create<AppState>((set) => ({
   setUserHeading: (heading) => set({ userHeading: heading }),
 
   activeRoute: null,
-  setActiveRoute: (route) => set({ activeRoute: route }),
+  setActiveRoute: (route) => set({ 
+    activeRoute: route, 
+    navWalkState: route ? 'idle' : 'idle',
+    navProgress: 0,
+    characterPosition: null
+  }),
+
+  navWalkState: 'idle',
+  setNavWalkState: (navWalkState) => set({ navWalkState }),
+
+  navSpeed: 1,
+  setNavSpeed: (navSpeed) => set({ navSpeed }),
+
+  navProgress: 0,
+  setNavProgress: (navProgress) => set({ navProgress }),
+
+  isFollowCamera: false,
+  setIsFollowCamera: (isFollowCamera) => set({ isFollowCamera }),
+
+  characterPosition: null,
+  setCharacterPosition: (characterPosition) => set({ characterPosition }),
+
+  characterHeading: 0,
+  setCharacterHeading: (characterHeading) => set({ characterHeading }),
 }));
