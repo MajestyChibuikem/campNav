@@ -344,8 +344,8 @@ If you are adding map data, include a screenshot of the result.
 
 ## License
 
-No license has been specified yet. Add a `LICENSE` file (for example MIT) to let others know how they may use this project.
+The project is licensed under the MIT license
 
 ---
 
-Built by [Majesty Chibuikem](https://github.com/MajestyChibuikem) for the Godfrey Okoye University community.
+Built by [Majesty Chibuikem](https://github.com/MajestyChibuikem) for the Godfrey Okoye University and Faculty of Computing community.
