@@ -237,7 +237,7 @@ The current dataset models the **Faculty of Computing**: the Faculty Library, HO
 
 `src/core/routing.ts` implements **A\*** over `graph.json`, using straight-line distance as the heuristic and edge `length` as the cost.
 
-- **Start node**: the nearest non-entrance node to your GPS position, or the faculty entrance (`n_entrance`) if there is no GPS fix. Entrances are skipped when snapping so routes begin on a walkway junction.
+- **Start node**: the nearest non-entrance node to your GPS position, or the faculty entrance (`n_entrance`) if there is no GPS fix or you are more than 250 m from every walkway junction (the directions panel says so). Entrances are skipped when snapping so routes begin on a walkway junction.
 - **Goal node**: the `entrance` node of the target building.
 - If no path exists, the app tells the user instead of failing silently.
 
@@ -294,8 +294,12 @@ Current coverage:
 
 - **`geo.test.ts`**: origin maps to `[0, 0]`, lat/lng round-trips, and campus-to-three.js round-trips.
 - **`search.test.ts`**: empty queries, exact building match, person lookup with building resolution, and typo tolerance.
+- **`routing.test.ts`**: A\* picks the shortest path by length, undirected edges, unreachable/unknown nodes, off-campus snapping, every building reachable from the default start, and room-prefix lookup.
+- **`gps.test.ts`**: compass heading from Android (absolute alpha) and iOS (`webkitCompassHeading`) orientation events.
 
-Core logic lives in `src/core/` with no React dependency specifically so it stays easy to test. Routing is the most valuable next addition to the test suite.
+`npm run validate-data` also checks referential integrity: edges point to real nodes, every building has an entrance, the walkway graph is connected, and people's room codes map to a building (unmapped rooms are reported as warnings).
+
+Core logic lives in `src/core/` with no React dependency specifically so it stays easy to test.
 
 ## Deployment
 

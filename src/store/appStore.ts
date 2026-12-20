@@ -22,7 +22,9 @@ interface AppState {
 
   // Routing
   activeRoute: import('../types/data').NavNode[] | null;
-  setActiveRoute: (route: import('../types/data').NavNode[] | null) => void;
+  /** Optional note shown with the active route (e.g. why it starts where it does). */
+  routeNotice: string | null;
+  setActiveRoute: (route: import('../types/data').NavNode[] | null, notice?: string | null) => void;
 
   // Student Navigator Character
   navWalkState: 'idle' | 'walking' | 'paused' | 'arrived';
@@ -64,9 +66,11 @@ export const useAppStore = create<AppState>((set) => ({
   setUserHeading: (heading) => set({ userHeading: heading }),
 
   activeRoute: null,
-  setActiveRoute: (route) => set({ 
-    activeRoute: route, 
-    navWalkState: route ? 'idle' : 'idle',
+  routeNotice: null,
+  setActiveRoute: (route, notice = null) => set({
+    activeRoute: route,
+    routeNotice: route ? notice : null,
+    navWalkState: 'idle',
     navProgress: 0,
     characterPosition: null
   }),

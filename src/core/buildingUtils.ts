@@ -7,8 +7,13 @@ export const ROOM_PREFIX_TO_BUILDING: Record<string, string> = {
   'CS-ICT': 'fc-ict',
   'CS-CAF': 'fc-restaurant',
   CS:  'fc-hod-final-year',
+  CF:  'fc-restaurant', // Callis Facit Restaurant (catering staff)
   LIB: 'fc-library',
 };
+
+// Room prefixes for other faculties/units (AD, LW, AR, SL, GT, CH) are intentionally
+// unmapped: their buildings are not modelled in campus.json yet. People in those rooms
+// are still searchable, but the UI shows them as "not on the map yet" instead of routing.
 
 /**
  * Returns building ID corresponding to a room ID prefix (e.g. "CS-101" -> "fc-hod-final-year").

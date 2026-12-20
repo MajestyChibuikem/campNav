@@ -6,10 +6,26 @@ function distance(p1: [number, number], p2: [number, number]): number {
   return Math.sqrt(dx * dx + dy * dy);
 }
 
-// Find closest node to GPS position
-export function findClosestNode(graph: GraphData, pos: [number, number]): NavNode | null {
+/** Node used as the route start when there is no usable GPS fix. */
+export const DEFAULT_START_NODE_ID = 'n_entrance';
+
+/**
+ * Beyond this distance (metres) from every walkway junction, the user is treated as
+ * off campus and their position is not used as a route start.
+ */
+export const MAX_SNAP_DISTANCE_M = 250;
+
+/**
+ * Finds the closest non-entrance node to a campus-frame position.
+ * Returns null if the graph is empty or no node lies within `maxDistance` metres.
+ */
+export function findClosestNode(
+  graph: GraphData,
+  pos: [number, number],
+  maxDistance: number = Infinity
+): NavNode | null {
   let closest: NavNode | null = null;
-  let minD = Infinity;
+  let minD = maxDistance;
   for (const node of graph.nodes) {
     if (node.kind === 'entrance') continue; // better to snap to junctions
     const d = distance(pos, node.position);
