@@ -4,7 +4,12 @@ import peopleDataRaw from '../../data/people.json';
 import graphDataRaw from '../../data/graph.json';
 import type { Campus, Person, GraphData } from '../types/data';
 import { latLngToCampus } from '../core/geo';
-import { findClosestNode, computeRoute } from '../core/routing';
+import {
+  findClosestNode,
+  computeRoute,
+  DEFAULT_START_NODE_ID,
+  MAX_SNAP_DISTANCE_M,
+} from '../core/routing';
 import { getBuildingIdFromRoom } from '../core/buildingUtils';
 
 const campusData = campusDataRaw as unknown as Campus;
@@ -56,34 +61,40 @@ export function PlaceSheet() {
   };
 
   const handleNavigate = () => {
-    let startNode = null;
+    if (!targetBuilding) return;
+
+    const defaultStart =
+      graphData.nodes.find((n) => n.id === DEFAULT_START_NODE_ID) || graphData.nodes[0];
+    let startNode = defaultStart;
+    let notice: string | null = null;
 
     if (userLocation) {
       const campusPos = latLngToCampus(userLocation.lat, userLocation.lng, campusData.origin);
-      startNode = findClosestNode(graphData, campusPos);
-    } else {
-      // Default to Faculty Entrance Gate
-      startNode = graphData.nodes.find((n) => n.id === 'n_entrance') || graphData.nodes[0];
-    }
-    
-    let goalNodeId: string | null = null;
-    if (targetBuilding) {
-      const entrance = graphData.nodes.find(n => n.kind === 'entrance' && n.buildingId === targetBuilding.id);
-      if (entrance) goalNodeId = entrance.id;
+      const nearby = findClosestNode(graphData, campusPos, MAX_SNAP_DISTANCE_M);
+      if (nearby) {
+        startNode = nearby;
+      } else {
+        notice = "You're away from campus, so this route starts at the Faculty of Computing entrance.";
+      }
     }
 
-    if (startNode && goalNodeId) {
-      const route = computeRoute(graphData, startNode.id, goalNodeId);
-      if (route && route.length > 0) {
-        setActiveRoute(route);
-        // Close place sheet so directions panel shows cleanly
-        setSelectedBuildingId(null);
-        setSelectedPersonId(null);
-      } else {
-        alert("Could not find a valid walking route to this building.");
-      }
-    } else {
+    const entrance = graphData.nodes.find(
+      (n) => n.kind === 'entrance' && n.buildingId === targetBuilding.id
+    );
+
+    if (!startNode || !entrance) {
       alert("Could not calculate start or destination node.");
+      return;
+    }
+
+    const route = computeRoute(graphData, startNode.id, entrance.id);
+    if (route.length > 0) {
+      setActiveRoute(route, notice);
+      // Close place sheet so directions panel shows cleanly
+      setSelectedBuildingId(null);
+      setSelectedPersonId(null);
+    } else {
+      alert("Could not find a valid walking route to this building.");
     }
   };
 
@@ -152,6 +163,12 @@ export function PlaceSheet() {
         </div>
       )}
 
+      {person && !targetBuilding && (
+        <div style={{ background: '#fef3c7', color: '#92400e', padding: 10, borderRadius: 8, marginBottom: 4, fontSize: 13 }}>
+          This office isn't on the map yet, so directions aren't available.
+        </div>
+      )}
+
       {!person && peopleInBuilding.length > 0 && (
         <div style={{ marginBottom: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 'bold', marginBottom: 8, color: '#64748b' }}>
@@ -172,23 +189,25 @@ export function PlaceSheet() {
         </div>
       )}
 
-      <button 
-        onClick={handleNavigate}
-        style={{
-          width: '100%',
-          padding: 13,
-          background: '#2563eb',
-          color: 'white',
-          border: 'none',
-          borderRadius: 10,
-          fontSize: 15,
-          fontWeight: 'bold',
-          cursor: 'pointer',
-          boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)'
-        }}
-      >
-        Navigate Here
-      </button>
+      {targetBuilding && (
+        <button 
+          onClick={handleNavigate}
+          style={{
+            width: '100%',
+            padding: 13,
+            background: '#2563eb',
+            color: 'white',
+            border: 'none',
+            borderRadius: 10,
+            fontSize: 15,
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.3)'
+          }}
+        >
+          Navigate Here
+        </button>
+      )}
     </div>
   );
 }

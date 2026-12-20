@@ -7,6 +7,7 @@ const campusData = campusDataRaw as unknown as Campus;
 export function DirectionsPanel() {
   const {
     activeRoute,
+    routeNotice,
     setActiveRoute,
     setFlyToPosition,
     navWalkState,
@@ -107,6 +108,21 @@ export function DirectionsPanel() {
           </div>
         </div>
       </div>
+
+      {routeNotice && (
+        <div
+          role="status"
+          style={{
+            fontSize: 12,
+            background: 'rgba(255, 255, 255, 0.15)',
+            borderRadius: 8,
+            padding: '6px 10px',
+            marginBottom: 12,
+          }}
+        >
+          {routeNotice}
+        </div>
+      )}
 
       {/* Route Progress Bar */}
       <div
